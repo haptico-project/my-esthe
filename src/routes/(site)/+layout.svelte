@@ -4,7 +4,7 @@
      親の src/routes/+layout.svelte が担う。 -->
 <script lang="ts">
 	import { base } from '$app/paths';
-	import { agencyCode } from '$lib/agency/agencyCode';
+	import { agencyCode, withAgencyCode } from '$lib/agency/agencyCode';
 	import { openApplyModal } from '$lib/applyModal';
 	import { track } from '$lib/analytics';
 	import { lineUrl } from '$lib/line';
@@ -93,7 +93,7 @@
 					class="flex justify-between items-center w-full px-5 py-3"
 					style="background-color: rgba(255, 255, 255, 0.4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);"
 				>
-					<button on:click={() => window.location.href = '/'}>
+					<button on:click={() => (window.location.href = withAgencyCode('/', $agencyCode))}>
 						<img src="{`${base}/images/logo.png`}" alt="logo" class="max-w-[68px]" />
 					</button>
 					<div class="flex items-center gap-3">

@@ -10,7 +10,7 @@
 	import { page } from '$app/stores';
 	import { createEventDispatcher } from 'svelte';
 	import { get } from 'svelte/store';
-	import { agencyCode } from '$lib/agency/agencyCode';
+	import { agencyCode, agencyCodeSource, withAgencyCode, withAgencySource } from '$lib/agency/agencyCode';
 	import {
 		coupon,
 		couponCheck,
@@ -155,7 +155,8 @@
 		const couponId = get(coupon);
 		const referredBy = get(referrer);
 		const campaignId = get(campaign);
-		const trafficSource = getTrafficSource();
+		// 店舗コードの出どころ（url/saved/default）を流入元に添える。本店扱いの申込を後から見分けるため。
+		const trafficSource = withAgencySource(getTrafficSource(), get(agencyCodeSource));
 
 		if (!agreed) {
 			alert('利用規約に同意のうえ、お進みください。');
@@ -330,7 +331,7 @@
 			<input class="plan-radio" type="checkbox" bind:checked={agreed} />
 			<span class="agree-mark" aria-hidden="true"></span>
 			<span>
-				<a href="{base}/terms_of_service" target="_blank" rel="noopener">利用規約</a>に同意します
+				<a href={withAgencyCode(`${base}/terms_of_service`, $agencyCode)} target="_blank" rel="noopener">利用規約</a>に同意します
 			</span>
 		</label>
 
