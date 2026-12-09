@@ -8,6 +8,7 @@
 	import { fly } from 'svelte/transition';
 	import { openApplyModal } from '$lib/applyModal';
 	import CancelPortal from '$lib/CancelPortal.svelte';
+	import SurveyVoiceSection from '$lib/SurveyVoiceSection.svelte';
 	import { initPageTracking, track } from '$lib/analytics';
 	import { coupon, couponCheck, discountedPrice } from '$lib/coupon';
 
@@ -134,6 +135,10 @@
 			<li>自宅でエステティシャンの手技を体感</li>
 		</ol>
 	</section>
+
+	<!-- ================= ご利用者さまの声（利用者アンケート） =================
+	     「手技を振動に」と「選べる2つのプラン」のあいだ。PC は主要3項目・スマホは全項目（$lib/SurveyVoiceSection） -->
+	<SurveyVoiceSection />
 
 	<!-- ================= 選べる2つのプラン =================
 	     申込モーダルにしかなかった「何が届くのか」をここに出す（モーダルを短くするため・2026-09） -->
